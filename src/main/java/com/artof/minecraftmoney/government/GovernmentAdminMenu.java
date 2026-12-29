@@ -14,8 +14,8 @@ public class GovernmentAdminMenu extends AbstractContainerMenu {
     private final ContainerData treasuryData = new ContainerData() {
         @Override public int get(int index) {
             if (index < 0 || index > 1) return 0;
-            if (inventoryPlayer.level().getServer() == null) return syncedTreasury[index];
-            long balance = GovernmentSavedData.get(inventoryPlayer.level().getServer()).ledger().treasury();
+            if (inventoryPlayer.player.level().getServer() == null) return syncedTreasury[index];
+            long balance = GovernmentSavedData.get(inventoryPlayer.player.level().getServer()).ledger().treasury();
             return index == 0 ? (int) balance : (int) (balance >>> 32);
         }
         @Override public void set(int index, int value) { syncedTreasury[index] = value; }
