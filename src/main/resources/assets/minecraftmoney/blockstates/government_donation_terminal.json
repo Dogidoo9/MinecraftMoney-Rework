@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "minecraftmoney:block/government_donation_terminal", "y": 180 },
+    "facing=east": { "model": "minecraftmoney:block/government_donation_terminal", "y": 270 },
+    "facing=south": { "model": "minecraftmoney:block/government_donation_terminal" },
+    "facing=west": { "model": "minecraftmoney:block/government_donation_terminal", "y": 90 }
+  }
+}
