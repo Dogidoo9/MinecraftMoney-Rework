@@ -11,6 +11,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -19,6 +20,13 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class JobBoardBlock extends HorizontalDirectionalBlock {
+    public static final MapCodec<JobBoardBlock> CODEC = simpleCodec(JobBoardBlock::new);
+
+    @Override
+    public MapCodec<JobBoardBlock> codec() {
+        return CODEC;
+    }
+
     public JobBoardBlock(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.SOUTH));
