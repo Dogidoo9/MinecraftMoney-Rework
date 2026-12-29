@@ -20,11 +20,11 @@ public class GovernmentAdminScreen extends AbstractContainerScreen<GovernmentAdm
         int x=(width-imageWidth)/2, y=(height-imageHeight)/2;
         playerId=field(x+12,y+35,236,"Minecraft player name (must be online)");
         value=field(x+12,y+58,112,"Property value (coins)");
-        rate=field(x+136,y+58,112,"Weekly rate (0-100)");
+        rate=field(x+136,y+58,112,"Weekly rate % (0.00-1.00)");
         titleField=field(x+12,y+103,236,"Contract title");
         description=field(x+12,y+126,236,"Work description");
         payout=field(x+12,y+149,112,"Payout (coins)");
-        contractId=field(x+12,y+194,236,"Submitted contract UUID");
+        contractId=field(x+12,y+194,236,"Submitted job title (exact)");
         addRenderableWidget(Button.builder(Component.literal("Save assessment"),b->send("assess",playerId.getValue(),value.getValue(),rate.getValue(),""))
             .bounds(x+132,y+149,116,20).build());
         addRenderableWidget(Button.builder(Component.literal("Publish job"),b->send("publish","",titleField.getValue(),description.getValue(),payout.getValue()))
@@ -52,6 +52,6 @@ public class GovernmentAdminScreen extends AbstractContainerScreen<GovernmentAdm
         g.text(font,Component.literal("PROPERTY ASSESSMENT — enter player name"),12,25,0xFFE8EDF4);
         g.text(font,Component.literal("PUBLIC WORKS CONTRACT"),12,91,0xFFE8EDF4);
         g.text(font,Component.literal("REVIEW SUBMITTED JOB"),12,182,0xFFE8EDF4);
-        g.text(font,Component.literal("Rate is basis points: 1 = 0.01%, 100 = 1.00%"),12,239,0xFFB9C9DD);
+        g.text(font,Component.literal("Enter weekly rate as a percent, e.g. 0.25 for 0.25%"),12,239,0xFFB9C9DD);
     }
 }
