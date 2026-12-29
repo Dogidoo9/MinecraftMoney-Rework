@@ -2,6 +2,7 @@ package com.artof.minecraftmoney.network;
 
 import com.artof.minecraftmoney.atm.ATMAccounts;
 import com.artof.minecraftmoney.atm.ATMRegistry;
+import com.artof.minecraftmoney.atm.ATMMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -33,6 +34,7 @@ public record ATMActionPacket(BlockPos pos, boolean deposit, long amount) implem
             if (player.distanceToSqr(packet.pos().getX() + 0.5, packet.pos().getY() + 0.5,
                     packet.pos().getZ() + 0.5) > 64.0) return;
             if (!player.level().getBlockState(packet.pos()).is(ATMRegistry.ATM_BLOCK.get())) return;
+            if (!(player.containerMenu instanceof ATMMenu menu) || !menu.getPos().equals(packet.pos())) return;
             ATMAccounts.transact(player, packet.deposit(), packet.amount());
             ATMAccounts.sync(player);
         });
