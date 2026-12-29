@@ -5,6 +5,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.entity.player.Inventory;
@@ -82,5 +83,11 @@ public class GovernmentAdminScreen extends AbstractContainerScreen<GovernmentAdm
         g.text(font,Component.literal("PUBLIC WORKS — NEW CONTRACT"),190,23,0xFF8DE0D2);
         g.text(font,Component.literal("CONTRACT REVIEW"),12,180,0xFF8DE0D2);
         g.text(font,Component.literal("Weekly rate: 0.00% to 1.00%"),12,242,0xFFB9C9DD);
+    }
+    @Override
+    public boolean keyPressed(KeyEvent event) {
+        // Keep the inventory key (E by default) from closing this GUI; Escape still closes normally.
+        if (minecraft != null && minecraft.options.keyInventory.matches(event)) return true;
+        return super.keyPressed(event);
     }
 }
