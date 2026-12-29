@@ -52,6 +52,12 @@ public final class JobBoardDisplay {
         if (display != null) display.discard();
     }
 
+    public static void removeAll(ServerLevel level) {
+        for (Entity entity : level.getAllEntities()) {
+            if (entity instanceof ArmorStand display && isBoardDisplay(display)) display.discard();
+        }
+    }
+
     public static void refreshAll(ServerLevel level) {
         GovernmentLedger ledger = GovernmentSavedData.get(level.getServer()).ledger();
         for (Entity entity : level.getAllEntities()) {
