@@ -29,6 +29,13 @@ public record GovernmentActionPacket(BlockPos pos, String action, String id, Str
     );
     @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
 
+    private static UUID findContract(GovernmentLedger ledger, String input) {
+        try { UUID id = UUID.fromString(input); if (ledger.contracts().containsKey(id)) return id; } catch (IllegalArgumentException ignored) {}
+        return ledger.contracts().values().stream().filter(c -> c.status() == GovernmentLedger.ContractStatus.SUBMITTED)
+            .filter(c -> c.title().equalsIgnoreCase(input.trim())).map(GovernmentLedger.Contract::id).findFirst()
+            .orElseThrow(() -> new IllegalArgumentException("No submitted job with that title was found."));
+    }
+
     public static void handle(GovernmentActionPacket packet, IPayloadContext context) {
         context.enqueueWork(() -> {
             if (!(context.player() instanceof ServerPlayer player) || packet.pos() == null) return;
@@ -54,8 +61,9 @@ public record GovernmentActionPacket(BlockPos pos, String action, String id, Str
                         if (targetPlayer == null) throw new IllegalArgumentException("Player must be online. Enter their exact Minecraft username.");
                         UUID target = targetPlayer.getUUID();
                         long value = Long.parseLong(packet.a());
-                        int rate = Integer.parseInt(packet.b());
-                        if (value < 0 || rate < 0 || rate > 100) throw new IllegalArgumentException("Rate must be 0–100 basis points.");
+                        double percentage = Double.parseDouble(packet.b());
+                        int rate = (int)Math.round(percentage * 100.0);
+                        if (value < 0 || !Double.isFinite(percentage) || percentage < 0 || percentage > 1.0) throw new IllegalArgumentException("Weekly rate must be between 0.00% and 1.00%.");
                         ledger.setAssessment(target, value, rate, System.currentTimeMillis() + GovernmentLedger.WEEK_MILLIS);
                         player.sendSystemMessage(Component.literal("Assessment saved: value " + value + ", weekly rate " + String.format(java.util.Locale.ROOT, "%.2f%%", rate / 100.0)));
                     }
@@ -73,7 +81,7 @@ public record GovernmentActionPacket(BlockPos pos, String action, String id, Str
                     }
                     case "approve" -> {
                         if (!adminMenu || !player.level().getServer().getPlayerList().isOp(player.nameAndId())) return;
-                        UUID id = UUID.fromString(packet.id());
+                        UUID id = findContract(ledger, packet.id());
                         GovernmentLedger.Contract c = ledger.contracts().get(id);
                         if (c == null) throw new IllegalArgumentException("Unknown contract.");
                         ServerPlayer worker = player.level().getServer().getPlayerList().getPlayer(c.workerId());
@@ -86,7 +94,7 @@ public record GovernmentActionPacket(BlockPos pos, String action, String id, Str
                     }
                     case "reject" -> {
                         if (!adminMenu || !player.level().getServer().getPlayerList().isOp(player.nameAndId())) return;
-                        ledger.reject(UUID.fromString(packet.id()));
+                        ledger.reject(findContract(ledger, packet.id()));
                         player.sendSystemMessage(Component.literal("Contract rejected; reserved funds refunded."));
                     }
                     case "accept" -> {
