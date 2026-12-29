@@ -18,7 +18,7 @@ public class GovernmentAdminBlock extends Block {
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (!(player instanceof ServerPlayer serverPlayer)) return InteractionResult.PASS;
-        if (!serverPlayer.hasPermissions(2)) {
+        if (!serverPlayer.level().getServer().getPlayerList().isOp(serverPlayer.getGameProfile())) {
             serverPlayer.sendSystemMessage(Component.literal("Government administration requires operator permission."));
             return InteractionResult.CONSUME;
         }
