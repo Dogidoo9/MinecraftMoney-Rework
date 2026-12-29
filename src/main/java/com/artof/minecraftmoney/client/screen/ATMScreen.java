@@ -92,6 +92,8 @@ public class ATMScreen extends AbstractContainerScreen<ATMMenu> {
 
     @Override
     public boolean keyPressed(KeyEvent event) {
+        // The inventory key (E by default) must never close an interactive GUI.
+        if (minecraft != null && minecraft.options.keyInventory.matches(event)) return true;
         if (amountField != null && amountField.isFocused()) {
             if (event.isEscape()) {
                 amountField.setFocused(false);
