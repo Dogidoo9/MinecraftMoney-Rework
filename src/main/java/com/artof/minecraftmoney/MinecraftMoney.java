@@ -81,6 +81,9 @@ public class MinecraftMoney {
     @SubscribeEvent
     public void onServerStarted(ServerStartedEvent event) {
         ShopConfig.loadEnchantedBooksFromRegistry((RegistryAccess)event.getServer().registryAccess());
+        for (net.minecraft.server.level.ServerLevel serverLevel : event.getServer().getAllLevels()) {
+            com.artof.minecraftmoney.government.JobBoardDisplay.removeAll(serverLevel);
+        }
     }
 
     @SubscribeEvent
