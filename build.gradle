@@ -47,3 +47,23 @@ processResources {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
+
+configurations {
+    decompiler
+}
+
+dependencies {
+    decompiler 'org.benf:cfr:0.152'
+}
+
+tasks.register('decompileOriginal', JavaExec) {
+    group = 'verification'
+    description = 'Decompile the supplied Minecraft Money 1.1.0 binary for source-level rework.'
+    classpath = configurations.decompiler
+    mainClass = 'org.benf.cfr.reader.Main'
+    args(
+        'libs/minecraftmoney-1.1.0.jar',
+        '--outputdir', layout.buildDirectory.dir('decompiled-original').get().asFile.absolutePath,
+        '--silent', 'true'
+    )
+}
