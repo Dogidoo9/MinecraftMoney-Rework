@@ -7,7 +7,7 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="Camden"
-description='''Development foundation for the Minecraft Money GUI repair and ATM expansion.'''
+description='''Minecraft Money with repaired banking interfaces and ATM banking expansion.'''
 
 [[dependencies.${mod_id}]]
 modId="neoforge"
@@ -21,11 +21,4 @@ modId="minecraft"
 type="required"
 versionRange="[${minecraft_version},)"
 ordering="NONE"
-side="BOTH"
-
-[[dependencies.${mod_id}]]
-modId="minecraftmoney"
-type="required"
-versionRange="[1.1.0,)"
-ordering="AFTER"
 side="BOTH"
