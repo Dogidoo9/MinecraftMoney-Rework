@@ -23,9 +23,9 @@ public class GovernmentAdminScreen extends AbstractContainerScreen<GovernmentAdm
         int x=(width-imageWidth)/2, y=(height-imageHeight)/2;
         int left=x+12, right=x+190, col=158;
 
-        treasury=field(left,y+43,col,"Treasury balance (coins)");
-        addRenderableWidget(Button.builder(Component.literal("Update funds"),
-            b->send("treasury","",treasury.getValue(),"",""))
+        treasury=field(left,y+43,col,"Deposit amount (coins)");
+        addRenderableWidget(Button.builder(Component.literal("Deposit funds"),
+            b->send("treasury_deposit","",treasury.getValue(),"",""))
             .bounds(left,y+66,col,20).build());
 
         playerName=field(left,y+111,col,"Minecraft username");
@@ -77,7 +77,7 @@ public class GovernmentAdminScreen extends AbstractContainerScreen<GovernmentAdm
 
     @Override protected void extractLabels(GuiGraphicsExtractor g,int mx,int my) {
         g.centeredText(font,Component.literal("GOVERNMENT ADMINISTRATION"),imageWidth/2,10,0xFFFFD27A);
-        g.text(font,Component.literal("TREASURY"),12,23,0xFF8DE0D2);
+        g.text(font,Component.literal("TREASURY — AVAILABLE BALANCE"),12,23,0xFF8DE0D2);
         g.text(font,Component.literal("PROPERTY & WEEKLY TAX"),12,91,0xFF8DE0D2);
         g.text(font,Component.literal("PUBLIC WORKS — NEW CONTRACT"),190,23,0xFF8DE0D2);
         g.text(font,Component.literal("CONTRACT REVIEW"),12,180,0xFF8DE0D2);
