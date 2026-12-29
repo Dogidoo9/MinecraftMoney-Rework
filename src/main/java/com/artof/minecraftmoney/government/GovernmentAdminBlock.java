@@ -60,6 +60,10 @@ public class GovernmentAdminBlock extends HorizontalDirectionalBlock {
         MenuProvider provider = new SimpleMenuProvider((id, inv, p) -> new GovernmentAdminMenu(id, inv, pos),
             Component.literal("Government Administration"));
         serverPlayer.openMenu(provider, pos);
+        GovernmentSavedData.get(serverPlayer.level().getServer()).ledger().contracts().values().stream()
+            .filter(c -> c.status() == GovernmentLedger.ContractStatus.SUBMITTED)
+            .forEach(c -> serverPlayer.sendSystemMessage(Component.literal("Submitted job: " + c.title()
+                + " — payout " + c.payout() + " coins. Enter this exact title to approve/reject.")));
         return InteractionResult.SUCCESS_SERVER;
     }
 }
