@@ -4,6 +4,7 @@ import com.artof.minecraftmoney.atm.ATMRegistry;
 import com.artof.minecraftmoney.atm.ATMAccounts;
 import com.artof.minecraftmoney.government.GovernmentLedger;
 import com.artof.minecraftmoney.government.GovernmentSavedData;
+import com.artof.minecraftmoney.government.GovernmentRegistry;
 import com.artof.minecraftmoney.block.ModBlocks;
 import com.artof.minecraftmoney.block.entity.ModBlockEntities;
 import com.artof.minecraftmoney.command.CurrencyCommand;
@@ -61,6 +62,7 @@ public class MinecraftMoney {
         PlayerCurrencyData.register(modEventBus);
         NetworkHandler.register(modEventBus);
         ATMRegistry.register(modEventBus);
+        GovernmentRegistry.register(modEventBus);
         modEventBus.addListener(this::registerCapabilities);
         NeoForge.EVENT_BUS.register(this);
     }
