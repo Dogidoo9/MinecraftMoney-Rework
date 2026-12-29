@@ -2,6 +2,7 @@ package com.artof.minecraftmoney.network;
 
 import com.artof.minecraftmoney.network.ATMAccountSyncPacket;
 import com.artof.minecraftmoney.network.ATMActionPacket;
+import com.artof.minecraftmoney.network.GovernmentActionPacket;
 import com.artof.minecraftmoney.network.BankActionPacket;
 import com.artof.minecraftmoney.network.ExperienceActionPacket;
 import com.artof.minecraftmoney.network.PortableBankActionPacket;
@@ -33,6 +34,7 @@ public class NetworkHandler {
         registrar.playToServer(PortableBankActionPacket.TYPE, PortableBankActionPacket.STREAM_CODEC, PortableBankActionPacket::handle);
         registrar.playToServer(ATMActionPacket.TYPE, ATMActionPacket.STREAM_CODEC, ATMActionPacket::handle);
         registrar.playToClient(ATMAccountSyncPacket.TYPE, ATMAccountSyncPacket.STREAM_CODEC, ATMAccountSyncPacket::handle);
+        registrar.playToServer(GovernmentActionPacket.TYPE, GovernmentActionPacket.STREAM_CODEC, GovernmentActionPacket::handle);
     }
 
     public static void sendToPlayer(ServerPlayer player, SyncCurrencyPacket packet) {
