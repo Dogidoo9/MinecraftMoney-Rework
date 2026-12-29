@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
+      "model": "minecraftmoney:block/atm",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "minecraftmoney:block/atm",
+      "y": 270
+    },
+    "facing=south": {
       "model": "minecraftmoney:block/atm"
+    },
+    "facing=west": {
+      "model": "minecraftmoney:block/atm",
+      "y": 90
     }
   }
 }
