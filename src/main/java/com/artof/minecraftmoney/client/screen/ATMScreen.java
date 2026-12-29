@@ -72,7 +72,7 @@ public class ATMScreen extends AbstractContainerScreen<ATMMenu> {
     protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         graphics.centeredText(font, Component.literal("ATM ACCOUNT"), imageWidth / 2, 9, 0xFFFFD27A);
         graphics.text(font, Component.literal(String.format(Locale.US, "Bank balance: %,.2f", ATMClientData.balance())), 10, 27, 0xFF70E090);
-        graphics.text(font, Component.literal(String.format(Locale.US, "Wallet: % ,d", ATMClientData.wallet()).replace(" ", "")), 10, 41, 0xFFFFDF75);
+        graphics.text(font, Component.literal(String.format(Locale.US, "Wallet: %,d", ATMClientData.wallet())), 10, 41, 0xFFFFDF75);
         long remaining = Math.max(0L, ATMClientData.nextInterestAt() - System.currentTimeMillis());
         long hours = remaining / 3_600_000L;
         long minutes = (remaining / 60_000L) % 60L;
