@@ -4,7 +4,7 @@ name: Build Minecraft Money Rework
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [ main, government-jobs-tax-system ]
 
 permissions:
   contents: read
