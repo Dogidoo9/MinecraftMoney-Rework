@@ -5,6 +5,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.entity.player.Inventory;
@@ -46,5 +47,11 @@ public class GovernmentDonationScreen extends AbstractContainerScreen<Government
         g.centeredText(font,Component.literal("GOVERNMENT DONATION"),imageWidth/2,12,0xFFFFD27A);
         g.centeredText(font,Component.literal("Your donation goes directly into the public treasury."),imageWidth/2,39,0xFFEAF2F5);
         g.centeredText(font,Component.literal("Donations are taken from your wallet."),imageWidth/2,124,0xFFB9C9DD);
+    }
+    @Override
+    public boolean keyPressed(KeyEvent event) {
+        // Keep the inventory key (E by default) from closing this GUI; Escape still closes normally.
+        if (minecraft != null && minecraft.options.keyInventory.matches(event)) return true;
+        return super.keyPressed(event);
     }
 }
