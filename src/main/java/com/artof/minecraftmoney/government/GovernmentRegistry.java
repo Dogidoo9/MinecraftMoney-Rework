@@ -19,6 +19,9 @@ public final class GovernmentRegistry {
     public static final Supplier<JobBoardBlock> JOB_BOARD_BLOCK =
         BLOCKS.registerBlock("public_jobs_terminal", JobBoardBlock::new, p -> p.strength(3.0F));
     public static final Supplier<BlockItem> JOB_BOARD_ITEM = ITEMS.registerSimpleBlockItem("public_jobs_terminal", JOB_BOARD_BLOCK);
+    public static final Supplier<GovernmentDonationBlock> DONATION_BLOCK =
+        BLOCKS.registerBlock("government_donation_terminal", GovernmentDonationBlock::new, p -> p.strength(3.0F));
+    public static final Supplier<BlockItem> DONATION_ITEM = ITEMS.registerSimpleBlockItem("government_donation_terminal", DONATION_BLOCK);
 
     public static final Supplier<MenuType<GovernmentAdminMenu>> ADMIN_MENU =
         MENUS.register("government_admin_menu", () -> IMenuTypeExtension.create(GovernmentAdminMenu::new));
