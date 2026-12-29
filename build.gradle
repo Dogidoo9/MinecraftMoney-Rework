@@ -32,6 +32,7 @@ sourceSets.main.resources.srcDir 'src/generated/resources'
 sourceSets.main.resources.srcDir 'src/main/templates'
 
 // Keep generated texture processing in the standard build pipeline.
+// Government treasury display-only update build.
 tasks.register('generatePublicJobsBoardTexture') {
     def encodedTexture = file('src/main/templates/public_jobs_board.png.b64')
     def outputTexture = layout.projectDirectory.file('src/generated/resources/assets/minecraftmoney/textures/block/public_jobs_board.png').asFile
