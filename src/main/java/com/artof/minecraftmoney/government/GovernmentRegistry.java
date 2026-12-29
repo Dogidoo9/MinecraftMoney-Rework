@@ -27,6 +27,8 @@ public final class GovernmentRegistry {
         MENUS.register("government_admin_menu", () -> IMenuTypeExtension.create(GovernmentAdminMenu::new));
     public static final Supplier<MenuType<PublicJobsMenu>> JOBS_MENU =
         MENUS.register("public_jobs_menu", () -> IMenuTypeExtension.create(PublicJobsMenu::new));
+    public static final Supplier<MenuType<GovernmentDonationMenu>> DONATION_MENU =
+        MENUS.register("government_donation_menu", () -> IMenuTypeExtension.create(GovernmentDonationMenu::new));
 
     private GovernmentRegistry() {}
     public static void register(IEventBus bus) {
