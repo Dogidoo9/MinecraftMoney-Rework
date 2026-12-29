@@ -58,13 +58,6 @@ public class JobBoardBlock extends HorizontalDirectionalBlock {
         }
     }
 
-    @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        if (!newState.is(this)) {
-            JobBoardDisplay.remove(level, pos);
-        }
-        super.onRemove(state, level, pos, newState, movedByPiston);
-    }
 
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
