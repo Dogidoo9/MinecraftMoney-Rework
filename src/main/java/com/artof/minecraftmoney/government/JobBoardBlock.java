@@ -53,9 +53,6 @@ public class JobBoardBlock extends HorizontalDirectionalBlock {
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         super.onPlace(state, level, pos, oldState, movedByPiston);
-        if (!oldState.is(this)) {
-            JobBoardDisplay.createOrRefresh(level, pos, state.getValue(FACING));
-        }
     }
 
 
@@ -65,6 +62,8 @@ public class JobBoardBlock extends HorizontalDirectionalBlock {
         MenuProvider provider = new SimpleMenuProvider((id, inv, p) -> new PublicJobsMenu(id, inv, pos),
             Component.literal("Public Works Job Board"));
         serverPlayer.openMenu(provider, pos);
+        com.artof.minecraftmoney.network.PublicJobsSyncPacket.send(serverPlayer,
+            GovernmentSavedData.get(serverPlayer.level().getServer()).ledger());
         return InteractionResult.SUCCESS_SERVER;
     }
 }
