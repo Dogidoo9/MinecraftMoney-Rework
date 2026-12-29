@@ -35,6 +35,7 @@ public class NetworkHandler {
         registrar.playToServer(ATMActionPacket.TYPE, ATMActionPacket.STREAM_CODEC, ATMActionPacket::handle);
         registrar.playToClient(ATMAccountSyncPacket.TYPE, ATMAccountSyncPacket.STREAM_CODEC, ATMAccountSyncPacket::handle);
         registrar.playToServer(GovernmentActionPacket.TYPE, GovernmentActionPacket.STREAM_CODEC, GovernmentActionPacket::handle);
+        registrar.playToClient(PublicJobsSyncPacket.TYPE, PublicJobsSyncPacket.STREAM_CODEC, PublicJobsSyncPacket::handle);
     }
 
     public static void sendToPlayer(ServerPlayer player, SyncCurrencyPacket packet) {
