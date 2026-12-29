@@ -18,7 +18,7 @@ public final class ATMRegistry {
         DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, "minecraftmoney");
 
     public static final Supplier<ATMBlock> ATM_BLOCK =
-        BLOCKS.registerBlock("atm", ATMBlock::new, p -> p.strength(3.0F, 6.0F));
+        BLOCKS.registerBlock("atm", ATMBlock::new, p -> p.strength(3.0F, 6.0F).noOcclusion());
     public static final Supplier<BlockItem> ATM_ITEM =
         ITEMS.registerSimpleBlockItem("atm", ATM_BLOCK);
     public static final Supplier<MenuType<ATMMenu>> ATM_MENU =
