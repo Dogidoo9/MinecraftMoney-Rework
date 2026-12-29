@@ -132,6 +132,14 @@ public final class GovernmentLedger {
         treasury = amount;
     }
 
+    /** Adds a voluntary player donation directly to the public treasury. */
+    public synchronized void donate(long amount, String donorName) {
+        if (amount <= 0) throw new IllegalArgumentException("Donation must be greater than zero");
+        treasury = safeAdd(treasury, amount);
+        String donor = donorName == null || donorName.isBlank() ? "Unknown player" : donorName;
+        financeHistory.add("Donation " + amount + " from " + donor);
+    }
+
     public synchronized TaxAssessment setAssessment(UUID player, long value, int rateBps,
                                                      long firstDueMillis) {
         TaxAssessment old = assessments.get(player);
