@@ -71,6 +71,35 @@ public final class ATMAccounts {
         return true;
     }
 
+    /**
+     * Collects a tax bill from the ATM bank balance first, then the wallet.
+     * The caller records the returned amounts in the government ledger.
+     * Partial payment is supported; no balance can be driven below zero.
+     */
+    public static TaxPayment collectTax(ServerPlayer player, long amountDue) {
+        if (amountDue < 0L) throw new IllegalArgumentException("Negative tax bill");
+        if (amountDue == 0L) return new TaxPayment(0L, 0L);
+
+        BankAccountData account = get(player);
+        long bankPaid = Math.min(amountDue, withdrawable(account));
+        long remaining = amountDue - bankPaid;
+        long wallet = PlayerCurrencyData.getCurrency(player);
+        long walletPaid = Math.min(remaining, Math.max(0L, wallet));
+
+        if (bankPaid > 0L) {
+            set(player, account.withBalance(account.balance() - bankPaid,
+                String.format(Locale.ROOT, "Property tax -%,d", bankPaid)));
+        }
+        if (walletPaid > 0L) {
+            PlayerCurrencyData.removeCurrency(player, walletPaid);
+        }
+        return new TaxPayment(bankPaid, walletPaid);
+    }
+
+    public record TaxPayment(long bankPaid, long walletPaid) {
+        public long totalPaid() { return bankPaid + walletPaid; }
+    }
+
     public static long withdrawable(BankAccountData account) {
         if (account.balance() >= Long.MAX_VALUE) return Long.MAX_VALUE;
         return (long)Math.floor(Math.max(0.0, account.balance()));
