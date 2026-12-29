@@ -1,1 +1,19 @@
-{"variants":{"":{"model":"minecraftmoney:block/public_jobs_terminal"}}}
+{
+  "variants": {
+    "facing=north": {
+      "model": "minecraftmoney:block/public_jobs_terminal",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "minecraftmoney:block/public_jobs_terminal",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "minecraftmoney:block/public_jobs_terminal"
+    },
+    "facing=west": {
+      "model": "minecraftmoney:block/public_jobs_terminal",
+      "y": 90
+    }
+  }
+}
