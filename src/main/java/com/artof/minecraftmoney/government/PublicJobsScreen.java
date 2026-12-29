@@ -5,6 +5,7 @@ import com.artof.minecraftmoney.network.PublicJobsSyncPacket;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.entity.player.Inventory;
@@ -52,4 +53,10 @@ public class PublicJobsScreen extends AbstractContainerScreen<PublicJobsMenu> {
         g.text(font,Component.literal("Claim a job, complete it, then submit it for review."),10,215,0xFFB9C9DD);
     }
     private void drawWrapped(GuiGraphicsExtractor g,String s,int x,int y,int w,int color){StringBuilder line=new StringBuilder();int yy=y;for(String word:s.split(" ")){String next=line.length()==0?word:line+" "+word;if(font.width(next)>w){g.text(font,Component.literal(line.toString()),x,yy,color);yy+=11;line=new StringBuilder(word);}else line=new StringBuilder(next);}if(line.length()>0)g.text(font,Component.literal(line.toString()),x,yy,color);}
+    @Override
+    public boolean keyPressed(KeyEvent event) {
+        // Keep the inventory key (E by default) from closing this GUI; Escape still closes normally.
+        if (minecraft != null && minecraft.options.keyInventory.matches(event)) return true;
+        return super.keyPressed(event);
+    }
 }
