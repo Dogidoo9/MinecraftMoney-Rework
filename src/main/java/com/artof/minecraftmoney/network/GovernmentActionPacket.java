@@ -50,7 +50,9 @@ public record GovernmentActionPacket(BlockPos pos, String action, String id, Str
                     }
                     case "assess" -> {
                         if (!adminMenu || !player.level().getServer().getPlayerList().isOp(player.nameAndId())) return;
-                        UUID target = UUID.fromString(packet.id());
+                        ServerPlayer targetPlayer = player.level().getServer().getPlayerList().getPlayerByName(packet.id());
+                        if (targetPlayer == null) throw new IllegalArgumentException("Player must be online. Enter their exact Minecraft username.");
+                        UUID target = targetPlayer.getUUID();
                         long value = Long.parseLong(packet.a());
                         int rate = Integer.parseInt(packet.b());
                         if (value < 0 || rate < 0 || rate > 100) throw new IllegalArgumentException("Rate must be 0–100 basis points.");
