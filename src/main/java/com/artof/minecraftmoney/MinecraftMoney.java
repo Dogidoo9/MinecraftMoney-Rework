@@ -1,6 +1,9 @@
 package com.artof.minecraftmoney;
 
 import com.artof.minecraftmoney.atm.ATMRegistry;
+import com.artof.minecraftmoney.atm.ATMAccounts;
+import com.artof.minecraftmoney.government.GovernmentLedger;
+import com.artof.minecraftmoney.government.GovernmentSavedData;
 import com.artof.minecraftmoney.block.ModBlocks;
 import com.artof.minecraftmoney.block.entity.ModBlockEntities;
 import com.artof.minecraftmoney.command.CurrencyCommand;
@@ -81,6 +84,16 @@ public class MinecraftMoney {
     @SubscribeEvent
     public void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
+            GovernmentLedger government = GovernmentSavedData.get(player.getServer()).ledger();
+            long taxDue = government.amountDue(player.getUUID(), System.currentTimeMillis());
+            if (taxDue > 0L) {
+                ATMAccounts.TaxPayment payment = ATMAccounts.collectTax(player, taxDue);
+                GovernmentLedger.TaxReceipt receipt = government.recordCollection(
+                    player.getUUID(), payment.bankPaid(), payment.walletPaid(), System.currentTimeMillis());
+                player.sendSystemMessage(Component.literal("§6[Government] Property tax due: "
+                    + receipt.taxDue() + " | paid: " + payment.totalPaid()
+                    + " | arrears: " + receipt.remaining()));
+            }
             long currency = PlayerCurrencyData.getCurrency(player);
             OfflineEarningsManager manager = OfflineEarningsManager.get(player.level().getServer());
             long pending = manager.claimEarnings(player.getUUID());
