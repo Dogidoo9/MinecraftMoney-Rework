@@ -135,7 +135,8 @@ public final class GovernmentLedger {
     /** Adds a voluntary player donation directly to the public treasury. */
     public synchronized void donate(long amount, String donorName) {
         if (amount <= 0) throw new IllegalArgumentException("Donation must be greater than zero");
-        treasury = safeAdd(treasury, amount);
+        if (treasury > Long.MAX_VALUE - amount) throw new IllegalStateException("Government treasury is at its maximum balance");
+        treasury += amount;
         String donor = donorName == null || donorName.isBlank() ? "Unknown player" : donorName;
         financeHistory.add("Donation " + amount + " from " + donor);
     }
