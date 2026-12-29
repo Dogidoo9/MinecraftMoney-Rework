@@ -91,6 +91,7 @@ public class MinecraftMoney {
             }
             PacketDistributor.sendToPlayer(player, (CustomPacketPayload)new SyncCurrencyPacket(currency),
                 new CustomPacketPayload[0]);
+            com.artof.minecraftmoney.atm.ATMAccounts.sync(player);
         }
     }
 
