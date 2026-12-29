@@ -30,8 +30,6 @@ public final class JobBoardDisplay {
         if (display == null) {
             display = EntityType.ARMOR_STAND.create(serverLevel, EntitySpawnReason.TRIGGERED);
             if (display == null) return;
-            display.addTag(DISPLAY_TAG);
-            display.addTag(positionTag(pos));
             display.setInvisible(true);
             display.setNoGravity(true);
             display.setInvulnerable(true);
@@ -57,7 +55,7 @@ public final class JobBoardDisplay {
     public static void refreshAll(ServerLevel level) {
         GovernmentLedger ledger = GovernmentSavedData.get(level.getServer()).ledger();
         for (Entity entity : level.getAllEntities()) {
-            if (entity instanceof ArmorStand display && display.getTags().contains(DISPLAY_TAG)) {
+            if (entity instanceof ArmorStand display && isBoardDisplay(display)) {
                 display.setCustomName(buildListing(ledger));
             }
         }
@@ -65,15 +63,15 @@ public final class JobBoardDisplay {
 
     private static ArmorStand findDisplay(ServerLevel level, BlockPos pos) {
         AABB area = new AABB(pos).inflate(2.0);
-        String exactTag = positionTag(pos);
         return level.getEntitiesOfClass(ArmorStand.class, area,
-                entity -> entity.getTags().contains(DISPLAY_TAG)
-                        && entity.getTags().contains(exactTag))
+                entity -> isBoardDisplay(entity))
                 .stream().findFirst().orElse(null);
     }
 
-    private static String positionTag(BlockPos pos) {
-        return DISPLAY_TAG + "_" + pos.getX() + "_" + pos.getY() + "_" + pos.getZ();
+    private static boolean isBoardDisplay(ArmorStand display) {
+        Component name = display.getCustomName();
+        return display.isInvisible() && name != null
+                && name.getString().startsWith("PUBLIC WORKS");
     }
 
     private static Component buildListing(GovernmentLedger ledger) {
