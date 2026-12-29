@@ -44,7 +44,7 @@ public record GovernmentActionPacket(BlockPos pos, String action, String id, Str
             try {
                 switch (packet.action()) {
                     case "assess" -> {
-                        if (!adminMenu || !player.hasPermissions(2)) return;
+                        if (!adminMenu || !player.level().getServer().getPlayerList().isOp(player.getGameProfile())) return;
                         UUID target = UUID.fromString(packet.id());
                         long value = Long.parseLong(packet.a());
                         int rate = Integer.parseInt(packet.b());
@@ -53,19 +53,19 @@ public record GovernmentActionPacket(BlockPos pos, String action, String id, Str
                         player.sendSystemMessage(Component.literal("Assessment saved: value " + value + ", weekly rate " + String.format(java.util.Locale.ROOT, "%.2f%%", rate / 100.0)));
                     }
                     case "treasury" -> {
-                        if (!adminMenu || !player.hasPermissions(2)) return;
+                        if (!adminMenu || !player.level().getServer().getPlayerList().isOp(player.getGameProfile())) return;
                         long amount = Long.parseLong(packet.a());
                         ledger.setTreasury(amount);
                         player.sendSystemMessage(Component.literal("Government treasury set to " + amount + " coins."));
                     }
                     case "publish" -> {
-                        if (!adminMenu || !player.hasPermissions(2)) return;
+                        if (!adminMenu || !player.level().getServer().getPlayerList().isOp(player.getGameProfile())) return;
                         long payout = Long.parseLong(packet.c());
                         GovernmentLedger.Contract contract = ledger.publishContract(packet.a(), packet.b(), payout, System.currentTimeMillis());
                         player.sendSystemMessage(Component.literal("Published contract " + contract.id() + " (reserved " + payout + " coins)."));
                     }
                     case "approve" -> {
-                        if (!adminMenu || !player.hasPermissions(2)) return;
+                        if (!adminMenu || !player.level().getServer().getPlayerList().isOp(player.getGameProfile())) return;
                         UUID id = UUID.fromString(packet.id());
                         GovernmentLedger.Contract c = ledger.contracts().get(id);
                         if (c == null) throw new IllegalArgumentException("Unknown contract.");
@@ -78,7 +78,7 @@ public record GovernmentActionPacket(BlockPos pos, String action, String id, Str
                         player.sendSystemMessage(Component.literal("Paid " + payout + " coins to " + worker.getName().getString() + "."));
                     }
                     case "reject" -> {
-                        if (!adminMenu || !player.hasPermissions(2)) return;
+                        if (!adminMenu || !player.level().getServer().getPlayerList().isOp(player.getGameProfile())) return;
                         ledger.reject(UUID.fromString(packet.id()));
                         player.sendSystemMessage(Component.literal("Contract rejected; reserved funds refunded."));
                     }
