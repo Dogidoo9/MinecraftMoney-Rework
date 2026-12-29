@@ -127,9 +127,13 @@ public final class GovernmentLedger {
     public synchronized List<TaxReceipt> taxHistory() { return List.copyOf(taxHistory); }
     public synchronized List<String> financeHistory() { return List.copyOf(financeHistory); }
 
-    public synchronized void setTreasury(long amount) {
-        if (amount < 0) throw new IllegalArgumentException("Treasury cannot be negative");
-        treasury = amount;
+    /** Deposits funds into the government account without allowing the balance to be overwritten. */
+    public synchronized void depositTreasury(long amount) {
+        if (amount <= 0) throw new IllegalArgumentException("Deposit must be greater than zero");
+        if (treasury > Long.MAX_VALUE - amount)
+            throw new IllegalStateException("Government treasury cannot hold more than its maximum balance");
+        treasury += amount;
+        financeHistory.add("Government treasury deposit " + amount);
     }
 
     /** Adds a voluntary player donation directly to the public treasury. */
