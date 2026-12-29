@@ -52,6 +52,12 @@ public record GovernmentActionPacket(BlockPos pos, String action, String id, Str
                         ledger.setAssessment(target, value, rate, System.currentTimeMillis() + GovernmentLedger.WEEK_MILLIS);
                         player.sendSystemMessage(Component.literal("Assessment saved: value " + value + ", weekly rate " + String.format(java.util.Locale.ROOT, "%.2f%%", rate / 100.0)));
                     }
+                    case "treasury" -> {
+                        if (!adminMenu || !player.hasPermissions(2)) return;
+                        long amount = Long.parseLong(packet.a());
+                        ledger.setTreasury(amount);
+                        player.sendSystemMessage(Component.literal("Government treasury set to " + amount + " coins."));
+                    }
                     case "publish" -> {
                         if (!adminMenu || !player.hasPermissions(2)) return;
                         long payout = Long.parseLong(packet.c());
@@ -63,9 +69,9 @@ public record GovernmentActionPacket(BlockPos pos, String action, String id, Str
                         UUID id = UUID.fromString(packet.id());
                         GovernmentLedger.Contract c = ledger.contracts().get(id);
                         if (c == null) throw new IllegalArgumentException("Unknown contract.");
-                        long payout = ledger.approve(id);
                         ServerPlayer worker = player.level().getServer().getPlayerList().getPlayer(c.workerId());
-                        if (worker == null) throw new IllegalStateException("Worker must be online to receive payout; contract has been approved.");
+                        if (worker == null) throw new IllegalStateException("Worker must be online before this contract can be approved.");
+                        long payout = ledger.approve(id);
                         PlayerCurrencyData.addCurrency(worker, payout);
                         NetworkHandler.sendToPlayer(worker, new SyncCurrencyPacket(PlayerCurrencyData.getCurrency(worker)));
                         worker.sendSystemMessage(Component.literal("Public works contract approved: +" + payout + " coins."));
