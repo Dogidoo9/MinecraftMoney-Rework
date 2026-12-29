@@ -3,7 +3,6 @@ package com.artof.minecraftmoney.atm;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -21,7 +20,7 @@ public final class ATMRegistry {
     public static final Supplier<ATMBlock> ATM_BLOCK =
         BLOCKS.registerBlock("atm", ATMBlock::new, p -> p.strength(3.0F, 6.0F));
     public static final Supplier<BlockItem> ATM_ITEM =
-        ITEMS.registerSimpleBlockItem(ATM_BLOCK, () -> new Item.Properties());
+        ITEMS.registerSimpleBlockItem("atm", ATM_BLOCK);
     public static final Supplier<MenuType<ATMMenu>> ATM_MENU =
         MENUS.register("atm_menu", () -> IMenuTypeExtension.create(ATMMenu::new));
     public static final Supplier<AttachmentType<BankAccountData>> BANK_ACCOUNT =
