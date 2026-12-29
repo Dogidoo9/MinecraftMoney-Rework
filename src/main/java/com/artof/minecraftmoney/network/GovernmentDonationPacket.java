@@ -37,7 +37,7 @@ public record GovernmentDonationPacket(BlockPos pos, String amount) implements C
                 if (wallet < donation) throw new IllegalArgumentException("You do not have enough coins in your wallet.");
                 if (!PlayerCurrencyData.removeCurrency(player, donation))
                     throw new IllegalStateException("The donation could not be withdrawn from your wallet.");
-                GovernmentSavedData.get(player.level().getServer()).ledger().donate(donation, player.getGameProfile().name());
+                GovernmentSavedData.get(player.level().getServer()).ledger().donate(donation, player.getName().getString());
                 NetworkHandler.sendToPlayer(player, new SyncCurrencyPacket(PlayerCurrencyData.getCurrency(player)));
                 player.sendSystemMessage(Component.literal("§aThank you! You donated " + donation + " coins to the government treasury."));
             } catch (NumberFormatException exception) {
