@@ -28,6 +28,16 @@ jobs:
       - name: Build mod
         run: gradle --no-daemon clean build
 
+      - name: Decompile original Minecraft Money binary
+        run: gradle --no-daemon decompileOriginal
+
+      - name: Upload decompiled source for rework
+        uses: actions/upload-artifact@v4
+        with:
+          name: MinecraftMoney-Original-Decompiled-Source
+          path: build/decompiled-original/**/*.java
+          if-no-files-found: error
+
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
