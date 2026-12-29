@@ -57,5 +57,6 @@
   "tooltip.minecraftmoney.shop_book_2": "Right-click: Open Shop",
   "gui.minecraftmoney.shop_book": "Shop",
   "block.minecraftmoney.government_admin": "Government Administration",
-  "block.minecraftmoney.public_jobs_terminal": "Public Works Job Board"
+  "block.minecraftmoney.public_jobs_terminal": "Public Works Job Board",
+  "block.minecraftmoney.government_donation_terminal": "Government Donation Terminal"
 }
