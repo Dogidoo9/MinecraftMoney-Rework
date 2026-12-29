@@ -18,7 +18,7 @@ public class GovernmentAdminScreen extends AbstractContainerScreen<GovernmentAdm
     @Override protected void init() {
         super.init();
         int x=(width-imageWidth)/2, y=(height-imageHeight)/2;
-        playerId=field(x+12,y+35,236,"Player UUID");
+        playerId=field(x+12,y+35,236,"Minecraft player name (must be online)");
         value=field(x+12,y+58,112,"Property value (coins)");
         rate=field(x+136,y+58,112,"Weekly rate (0-100)");
         titleField=field(x+12,y+103,236,"Contract title");
@@ -49,7 +49,7 @@ public class GovernmentAdminScreen extends AbstractContainerScreen<GovernmentAdm
     }
     @Override protected void extractLabels(GuiGraphicsExtractor g,int mx,int my) {
         g.centeredText(font,Component.literal("GOVERNMENT ADMINISTRATION"),imageWidth/2,10,0xFFFFD27A);
-        g.text(font,Component.literal("PROPERTY ASSESSMENT"),12,25,0xFFE8EDF4);
+        g.text(font,Component.literal("PROPERTY ASSESSMENT — enter player name"),12,25,0xFFE8EDF4);
         g.text(font,Component.literal("PUBLIC WORKS CONTRACT"),12,91,0xFFE8EDF4);
         g.text(font,Component.literal("REVIEW SUBMITTED JOB"),12,182,0xFFE8EDF4);
         g.text(font,Component.literal("Rate is basis points: 1 = 0.01%, 100 = 1.00%"),12,239,0xFFB9C9DD);
