@@ -67,13 +67,6 @@ public record GovernmentActionPacket(BlockPos pos, String action, String id, Str
                         ledger.setAssessment(target, value, rate, System.currentTimeMillis() + GovernmentLedger.WEEK_MILLIS);
                         player.sendSystemMessage(Component.literal("Assessment saved: value " + value + ", weekly rate " + String.format(java.util.Locale.ROOT, "%.2f%%", rate / 100.0)));
                     }
-                    case "treasury_deposit" -> {
-                        if (!adminMenu || !player.level().getServer().getPlayerList().isOp(player.nameAndId())) return;
-                        long amount = Long.parseLong(packet.a());
-                        ledger.depositTreasury(amount);
-                        player.sendSystemMessage(Component.literal("Deposited " + amount
-                            + " coins. Government treasury available balance: " + ledger.treasury() + " coins."));
-                    }
                     case "publish" -> {
                         if (!adminMenu || !player.level().getServer().getPlayerList().isOp(player.nameAndId())) return;
                         long payout = Long.parseLong(packet.c());
