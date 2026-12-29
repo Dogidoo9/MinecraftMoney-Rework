@@ -47,7 +47,7 @@ processResources {
 }
 
 tasks.named('compileJava') {
-    dependsOn tasks.named('decompileOriginal')
+    dependsOn 'decompileOriginal'
 }
 
 tasks.named('jar', Jar).configure {
