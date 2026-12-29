@@ -4,8 +4,6 @@ import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -37,6 +35,5 @@ public final class ATMRegistry {
         ITEMS.register(bus);
         MENUS.register(bus);
         ATTACHMENTS.register(bus);
-        ATMNetwork.register(bus);
     }
 }
