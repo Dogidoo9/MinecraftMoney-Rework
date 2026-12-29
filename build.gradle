@@ -15,8 +15,8 @@ repositories {
 }
 
 dependencies {
-    // Compile-time access to the installed Minecraft Money 1.1.0 API.
-    // The original mod remains a required runtime dependency; this project does not replace it yet.
+    // The supplied binary is the runtime base. Reworked classes in src/main/java
+    // override matching classes when the replacement JAR is assembled.
     compileOnly files('libs/minecraftmoney-1.1.0.jar')
 }
 
@@ -28,7 +28,6 @@ neoForge {
     }
 }
 
-sourceSets.main.java.srcDir(layout.buildDirectory.dir('decompiled-original'))
 sourceSets.main.resources.srcDir 'src/generated/resources'
 sourceSets.main.resources.srcDir 'src/main/templates'
 
@@ -46,13 +45,8 @@ processResources {
     filesMatching(['META-INF/neoforge.mods.toml']) { expand props }
 }
 
-tasks.named('compileJava') {
-    dependsOn 'decompileOriginal'
-}
-
 tasks.named('jar', Jar).configure {
-    // Keep the original mod's complete runtime contents (assets, data and any
-    // classes CFR could not reconstruct). Compiled replacement classes win duplicates.
+    // Retain all original runtime content; compiled replacements win duplicates.
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from(zipTree(file('libs/minecraftmoney-1.1.0.jar'))) {
         exclude 'META-INF/neoforge.mods.toml'
@@ -67,19 +61,15 @@ tasks.withType(JavaCompile).configureEach {
 configurations {
     decompiler
 }
-
 dependencies {
     decompiler 'org.benf:cfr:0.152'
 }
-
 tasks.register('decompileOriginal', JavaExec) {
     group = 'verification'
-    description = 'Decompile the supplied Minecraft Money 1.1.0 binary for source-level rework.'
+    description = 'Decompile the supplied Minecraft Money 1.1.0 binary for inspection.'
     classpath = configurations.decompiler
     mainClass = 'org.benf.cfr.reader.Main'
-    args(
-        'libs/minecraftmoney-1.1.0.jar',
-        '--outputdir', layout.buildDirectory.dir('decompiled-original').get().asFile.absolutePath,
-        '--silent', 'true'
-    )
+    args('libs/minecraftmoney-1.1.0.jar',
+         '--outputdir', layout.buildDirectory.dir('decompiled-original').get().asFile.absolutePath,
+         '--silent', 'true')
 }
