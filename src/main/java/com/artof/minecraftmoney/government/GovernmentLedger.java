@@ -6,6 +6,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 /**
  * Server-side domain model for government finances. All monetary values are whole
@@ -20,6 +22,63 @@ public final class GovernmentLedger {
     public static final long WEEK_MILLIS = 7L * 24L * 60L * 60L * 1000L;
 
     public enum ContractStatus { OPEN, ACCEPTED, SUBMITTED, APPROVED, REJECTED, CANCELLED }
+
+    private static final Codec<UUID> UUID_CODEC = Codec.STRING.xmap(UUID::fromString, UUID::toString);
+    private static final Codec<ContractStatus> STATUS_CODEC =
+            Codec.STRING.xmap(ContractStatus::valueOf, ContractStatus::name);
+
+    public static final Codec<TaxAssessment> ASSESSMENT_CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            UUID_CODEC.fieldOf("player").forGetter(TaxAssessment::playerId),
+            Codec.LONG.fieldOf("value").forGetter(TaxAssessment::propertyValue),
+            Codec.INT.fieldOf("rate_bps").forGetter(TaxAssessment::weeklyRateBps),
+            Codec.LONG.fieldOf("next_due").forGetter(TaxAssessment::nextDueMillis),
+            Codec.LONG.fieldOf("arrears").forGetter(TaxAssessment::arrears)
+    ).apply(instance, TaxAssessment::new));
+
+    public static final Codec<TaxReceipt> RECEIPT_CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            UUID_CODEC.fieldOf("player").forGetter(TaxReceipt::playerId),
+            Codec.LONG.fieldOf("assessed_value").forGetter(TaxReceipt::assessedValue),
+            Codec.INT.fieldOf("rate_bps").forGetter(TaxReceipt::rateBps),
+            Codec.LONG.fieldOf("tax_due").forGetter(TaxReceipt::taxDue),
+            Codec.LONG.fieldOf("bank_paid").forGetter(TaxReceipt::bankPaid),
+            Codec.LONG.fieldOf("wallet_paid").forGetter(TaxReceipt::walletPaid),
+            Codec.LONG.fieldOf("remaining").forGetter(TaxReceipt::remaining),
+            Codec.LONG.fieldOf("timestamp").forGetter(TaxReceipt::timestamp)
+    ).apply(instance, TaxReceipt::new));
+
+    public static final Codec<Contract> CONTRACT_CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            UUID_CODEC.fieldOf("id").forGetter(Contract::id),
+            Codec.STRING.fieldOf("title").forGetter(Contract::title),
+            Codec.STRING.fieldOf("description").forGetter(Contract::description),
+            UUID_CODEC.optionalFieldOf("worker").forGetter(c -> java.util.Optional.ofNullable(c.workerId())),
+            Codec.LONG.fieldOf("payout").forGetter(Contract::payout),
+            STATUS_CODEC.fieldOf("status").forGetter(Contract::status),
+            Codec.LONG.fieldOf("created_at").forGetter(Contract::createdAt),
+            Codec.LONG.fieldOf("submitted_at").forGetter(Contract::submittedAt)
+    ).apply(instance, (id, title, description, worker, payout, status, created, submitted) ->
+            new Contract(id, title, description, worker.orElse(null), payout, status, created, submitted)));
+
+    public static final Codec<GovernmentLedger> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            Codec.LONG.optionalFieldOf("treasury", 0L).forGetter(GovernmentLedger::treasury),
+            ASSESSMENT_CODEC.listOf().optionalFieldOf("assessments", List.of())
+                    .forGetter(l -> new ArrayList<>(l.assessments().values())),
+            CONTRACT_CODEC.listOf().optionalFieldOf("contracts", List.of())
+                    .forGetter(l -> new ArrayList<>(l.contracts().values())),
+            RECEIPT_CODEC.listOf().optionalFieldOf("tax_history", List.of()).forGetter(GovernmentLedger::taxHistory),
+            Codec.STRING.listOf().optionalFieldOf("finance_history", List.of()).forGetter(GovernmentLedger::financeHistory)
+    ).apply(instance, GovernmentLedger::fromSavedState));
+
+    private static GovernmentLedger fromSavedState(long treasury, List<TaxAssessment> assessments,
+            List<Contract> contracts, List<TaxReceipt> receipts, List<String> finance) {
+        GovernmentLedger ledger = new GovernmentLedger();
+        ledger.treasury = Math.max(0L, treasury);
+        for (TaxAssessment assessment : assessments) ledger.assessments.put(assessment.playerId(), assessment);
+        for (Contract contract : contracts) ledger.contracts.put(contract.id(), contract);
+        ledger.taxHistory.addAll(receipts);
+        ledger.financeHistory.addAll(finance);
+        return ledger;
+    }
+
 
     public record TaxAssessment(UUID playerId, long propertyValue, int weeklyRateBps,
                                 long nextDueMillis, long arrears) {
