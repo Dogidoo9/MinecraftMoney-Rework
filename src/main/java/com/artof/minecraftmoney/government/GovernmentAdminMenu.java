@@ -10,16 +10,15 @@ import net.minecraft.world.item.ItemStack;
 
 public class GovernmentAdminMenu extends AbstractContainerMenu {
     private final BlockPos pos;
+    private final int[] syncedTreasury = new int[2];
     private final ContainerData treasuryData = new ContainerData() {
         @Override public int get(int index) {
             if (index < 0 || index > 1) return 0;
-            long balance = 0L;
-            if (inventoryPlayer.level().getServer() != null) {
-                balance = GovernmentSavedData.get(inventoryPlayer.level().getServer()).ledger().treasury();
-            }
+            if (inventoryPlayer.level().getServer() == null) return syncedTreasury[index];
+            long balance = GovernmentSavedData.get(inventoryPlayer.level().getServer()).ledger().treasury();
             return index == 0 ? (int) balance : (int) (balance >>> 32);
         }
-        @Override public void set(int index, int value) { }
+        @Override public void set(int index, int value) { syncedTreasury[index] = value; }
         @Override public int getCount() { return 2; }
     };
     private final Inventory inventoryPlayer;
