@@ -94,6 +94,9 @@ public record GovernmentActionPacket(BlockPos pos, String action, String id, Str
                     }
                     default -> { return; }
                 }
+                for (net.minecraft.server.level.ServerLevel serverLevel : player.level().getServer().getAllLevels()) {
+                    JobBoardDisplay.refreshAll(serverLevel);
+                }
                 player.containerMenu.broadcastChanges();
             } catch (RuntimeException exception) {
                 player.sendSystemMessage(Component.literal("§cGovernment action failed: " + exception.getMessage()));
