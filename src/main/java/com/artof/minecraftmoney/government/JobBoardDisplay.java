@@ -31,6 +31,7 @@ public final class JobBoardDisplay {
             display = EntityType.ARMOR_STAND.create(serverLevel, EntitySpawnReason.TRIGGERED);
             if (display == null) return;
             display.addTag(DISPLAY_TAG);
+            display.addTag(positionTag(pos));
             display.setInvisible(true);
             display.setNoGravity(true);
             display.setInvulnerable(true);
