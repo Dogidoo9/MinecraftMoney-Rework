@@ -8,8 +8,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-import net.neoforged.fml.Dist;
-import net.neoforged.fml.DistExecutor;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.loading.FMLEnvironment;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -30,6 +30,6 @@ public record PublicJobsSyncPacket(List<Job> jobs) implements CustomPacketPayloa
         PacketDistributor.sendToPlayer(player, new PublicJobsSyncPacket(jobs), new CustomPacketPayload[0]);
     }
     public static void handle(PublicJobsSyncPacket packet, IPayloadContext context) {
-        context.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> PublicJobsClientHandler.update(packet.jobs())));
+        context.enqueueWork(() -> { if (FMLEnvironment.dist == Dist.CLIENT) PublicJobsClientHandler.update(packet.jobs()); });
     }
 }
