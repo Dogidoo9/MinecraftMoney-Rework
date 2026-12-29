@@ -11,5 +11,6 @@ public final class GovernmentClientSetup {
     @SubscribeEvent public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(GovernmentRegistry.ADMIN_MENU.get(), GovernmentAdminScreen::new);
         event.register(GovernmentRegistry.JOBS_MENU.get(), PublicJobsScreen::new);
+        event.register(GovernmentRegistry.DONATION_MENU.get(), GovernmentDonationScreen::new);
     }
 }
