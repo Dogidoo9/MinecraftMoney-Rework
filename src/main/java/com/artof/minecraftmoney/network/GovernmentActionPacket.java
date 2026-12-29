@@ -43,6 +43,11 @@ public record GovernmentActionPacket(BlockPos pos, String action, String id, Str
             GovernmentLedger ledger = GovernmentSavedData.get(player.level().getServer()).ledger();
             try {
                 switch (packet.action()) {
+                    case "refresh" -> {
+                        if (!jobsMenu) return;
+                        PublicJobsSyncPacket.send(player, ledger);
+                        return;
+                    }
                     case "assess" -> {
                         if (!adminMenu || !player.level().getServer().getPlayerList().isOp(player.nameAndId())) return;
                         UUID target = UUID.fromString(packet.id());
@@ -94,9 +99,7 @@ public record GovernmentActionPacket(BlockPos pos, String action, String id, Str
                     }
                     default -> { return; }
                 }
-                for (net.minecraft.server.level.ServerLevel serverLevel : player.level().getServer().getAllLevels()) {
-                    JobBoardDisplay.refreshAll(serverLevel);
-                }
+                if (jobsMenu) PublicJobsSyncPacket.send(player, ledger);
                 player.containerMenu.broadcastChanges();
             } catch (RuntimeException exception) {
                 player.sendSystemMessage(Component.literal("§cGovernment action failed: " + exception.getMessage()));
