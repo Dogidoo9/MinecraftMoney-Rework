@@ -59,6 +59,7 @@ public class JobBoardBlock extends HorizontalDirectionalBlock {
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (!(player instanceof ServerPlayer serverPlayer)) return InteractionResult.PASS;
+        JobBoardDisplay.remove(level, pos);
         MenuProvider provider = new SimpleMenuProvider((id, inv, p) -> new PublicJobsMenu(id, inv, pos),
             Component.literal("Public Works Job Board"));
         serverPlayer.openMenu(provider, pos);
