@@ -21,7 +21,7 @@ public final class ATMAccounts {
         player.setData(ATMRegistry.BANK_ACCOUNT, data);
     }
 
-    /** Applies every completed real-world 24-hour period, including periods while offline. */
+    /** Applies all completed real-world 24-hour periods, including time spent offline. */
     public static void accrue(ServerPlayer player) {
         BankAccountData account = get(player);
         long now = System.currentTimeMillis();
@@ -37,7 +37,7 @@ public final class ATMAccounts {
         if (!Double.isFinite(newBalance)) newBalance = Double.MAX_VALUE;
         double earned = newBalance - oldBalance;
         long clock = account.lastInterestMillis() + periods * DAY_MILLIS;
-        String note = String.format(Locale.ROOT, "Interest +%,.2f ( %d day%s )",
+        String note = String.format(Locale.ROOT, "Interest +%,.2f (%d day%s)",
             earned, periods, periods == 1 ? "" : "s");
         set(player, account.withInterest(newBalance, note, clock));
     }
@@ -45,10 +45,9 @@ public final class ATMAccounts {
     public static void sync(ServerPlayer player) {
         accrue(player);
         BankAccountData account = get(player);
-        String history = String.join("\n", account.history());
-        PacketDistributor.sendToPlayer(player,
-            new ATMAccountSyncPacket(account.balance(), PlayerCurrencyData.getCurrency(player), history,
-                account.lastInterestMillis() + DAY_MILLIS));
+        PacketDistributor.sendToPlayer(player, new ATMAccountSyncPacket(
+            account.balance(), PlayerCurrencyData.getCurrency(player),
+            String.join("\n", account.history()), account.lastInterestMillis() + DAY_MILLIS));
     }
 
     public static boolean transact(ServerPlayer player, boolean deposit, long amount) {
@@ -56,18 +55,16 @@ public final class ATMAccounts {
         accrue(player);
         BankAccountData account = get(player);
         long wallet = PlayerCurrencyData.getCurrency(player);
-        long now = System.currentTimeMillis();
 
         if (deposit) {
             if (wallet < amount || !Double.isFinite(account.balance() + amount)) return false;
             if (!PlayerCurrencyData.removeCurrency(player, amount)) return false;
             set(player, account.withBalance(account.balance() + amount,
-                String.format(Locale.ROOT, "Deposit +%,d", amount), now));
+                String.format(Locale.ROOT, "Deposit +%,d", amount)));
         } else {
             if (account.balance() < amount || wallet > Long.MAX_VALUE - amount) return false;
-            if (account.balance() - amount < 0.0) return false;
             set(player, account.withBalance(account.balance() - amount,
-                String.format(Locale.ROOT, "Withdrawal -%,d", amount), now));
+                String.format(Locale.ROOT, "Withdrawal -%,d", amount)));
             PlayerCurrencyData.addCurrency(player, amount);
         }
         sync(player);
