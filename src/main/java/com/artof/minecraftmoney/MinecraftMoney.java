@@ -84,7 +84,7 @@ public class MinecraftMoney {
     @SubscribeEvent
     public void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
-            GovernmentLedger government = GovernmentSavedData.get(player.getServer()).ledger();
+            GovernmentLedger government = GovernmentSavedData.get(player.level().getServer()).ledger();
             long taxDue = government.amountDue(player.getUUID(), System.currentTimeMillis());
             if (taxDue > 0L) {
                 ATMAccounts.TaxPayment payment = ATMAccounts.collectTax(player, taxDue);
