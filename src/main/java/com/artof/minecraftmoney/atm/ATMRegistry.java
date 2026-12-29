@@ -25,7 +25,7 @@ public final class ATMRegistry {
         MENUS.register("atm_menu", () -> IMenuTypeExtension.create(ATMMenu::new));
     public static final Supplier<AttachmentType<BankAccountData>> BANK_ACCOUNT =
         ATTACHMENTS.register("atm_bank_account",
-            () -> AttachmentType.builder(BankAccountData::empty).serialize(BankAccountData.CODEC).build());
+            () -> AttachmentType.builder(BankAccountData::empty).serialize(BankAccountData.CODEC).copyOnDeath().build());
 
     private ATMRegistry() {}
 
