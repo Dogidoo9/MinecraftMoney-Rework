@@ -1,6 +1,6 @@
 # Minecraft Money Rework
 
-Target: Minecraft **26.1.2**, NeoForge **26.1.2.130**, Java **25**.
+Target: Minecraft **26.1.2**, NeoForge **26.1.2.109**, Java **25**.
 
 This project builds a replacement JAR using the original Minecraft Money 1.1.0 JAR as its runtime base. Reworked Java classes are compiled over the original classes, while original assets, recipes, wallet currency, shops, seller blocks, and existing Personal Bank storage are retained.
 
